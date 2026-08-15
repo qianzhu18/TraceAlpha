@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+import re
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -44,7 +45,7 @@ SCREENSHOTS_DIR = Path(__file__).resolve().parents[3] / "docs" / "screenshots"
 app = FastAPI(
     title="TraceAlpha control-plane (demo)",
     version="0.1.0",
-    description="可追溯股票投研与决策支持 Agent —— GOAI 赛道二 AI+金融 Demo。Paper-only。",
+    description="可追溯股票投研与决策支持 Agent —— 无界应用 · 赛题三：AI+金融。Paper-only。",
 )
 
 
@@ -96,6 +97,17 @@ class TaskCreateResponse(BaseModel):
 @app.post("/v1/tasks", response_model=TaskCreateResponse)
 def create_task(payload: UserConstraintsInput, x_demo_role: str | None = Header(default=None)):
     _require_role(x_demo_role, ("researcher", "reviewer", "admin"))
+    ticker = payload.ticker.strip().upper()
+    supported_terms = {
+        "CRM", "AI", "ARR", "ATR", "BASE", "BEAR", "BULL", "CFO", "CIO", "CRPO",
+        "DMA", "FY", "GAAP", "RPO", "RSI", "SEC", "SPY", "USD",
+    }
+    instruction_symbols = re.findall(r"\b[A-Z]{2,6}\b", payload.instruction.upper())
+    unsupported = next((symbol for symbol in instruction_symbols if symbol not in supported_terms), None)
+    if ticker != "CRM" or unsupported:
+        requested = unsupported or ticker
+        raise HTTPException(422, f"当前公开原型仅开放 CRM 合成样例，暂不支持 {requested}。")
+    payload.ticker = "CRM"
     rec = store.create_task(payload)
     t = rec.task
     return TaskCreateResponse(

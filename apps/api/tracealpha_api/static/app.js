@@ -7,6 +7,27 @@ const state = { taskId: null, approvalId: null, pack: null, evidence: null, stan
 const landing = $("#landing");
 const workspace = $("#workspace");
 
+const publicEvidence = {
+  filing: {
+    claimId: "C-FIL-3",
+    source: "Salesforce FY2026 Q2 10-Q · 合成样例",
+    timing: "资料截止日前 21 天 / 同日可获",
+    quote: "Remaining performance obligation (RPO) was $30,200 million, up 11% year-over-year.",
+  },
+  market: {
+    claimId: "C-MKT-1",
+    source: "CRM 合成日线行情快照",
+    timing: "资料截止前 2 小时 / 同时可获",
+    quote: "4-week trend 6.2%, RSI14 58.3.",
+  },
+  news: {
+    claimId: "C-NEWS-2",
+    source: "授权新闻样例 · Enterprise Desk",
+    timing: "资料截止日前 2 天 / 同日可获",
+    quote: "Several Fortune 500 chief information officers are delaying Salesforce renewals and trimming seat counts.",
+  },
+};
+
 function showWorkspace(view = "new", updateUrl = true) {
   landing.hidden = true;
   workspace.hidden = false;
@@ -23,6 +44,37 @@ function showHome() {
 }
 
 const role = () => $("#role").value;
+
+document.querySelectorAll("[data-proof-claim]").forEach((button) =>
+  button.addEventListener("click", () => {
+    const evidence = publicEvidence[button.dataset.proofClaim];
+    if (!evidence) return;
+    document.querySelectorAll("[data-proof-claim]").forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    $("#hero-evidence").innerHTML = `
+      <div><span>来源</span><b>${esc(evidence.source)}</b></div>
+      <div><span>发布 / 可获</span><b>${esc(evidence.timing)}</b></div>
+      <blockquote>“${esc(evidence.quote)}”</blockquote>`;
+  })
+);
+
+function activatePackPreview(button) {
+  const panelName = button.dataset.packPreview;
+  document.querySelectorAll("[data-pack-preview]").forEach((tab) => {
+    const selected = tab === button;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+  });
+  document.querySelectorAll("[data-pack-panel]").forEach((panel) => {
+    const selected = panel.dataset.packPanel === panelName;
+    panel.hidden = !selected;
+    panel.classList.toggle("active", selected);
+  });
+}
+
+document.querySelectorAll("[data-pack-preview]").forEach((button) =>
+  button.addEventListener("click", () => activatePackPreview(button))
+);
 
 async function api(path, opts = {}) {
   const res = await fetch(path, {
@@ -48,6 +100,7 @@ const goto = (v) => document.querySelector(`#tabs button[data-view="${v}"]`).cli
 document.querySelectorAll("[data-open-workspace]").forEach((button) =>
   button.addEventListener("click", () => showWorkspace(button.dataset.targetView || "new"))
 );
+document.querySelectorAll("[data-run-demo]").forEach((button) => button.addEventListener("click", runLandingDemo));
 document.querySelectorAll("[data-home]").forEach((link) =>
   link.addEventListener("click", (event) => {
     event.preventDefault();
@@ -57,9 +110,45 @@ document.querySelectorAll("[data-home]").forEach((link) =>
 $("#btn-home").addEventListener("click", showHome);
 
 /* ---------------- 01 create task ---------------- */
-$("#btn-create").addEventListener("click", async () => {
+function validatePublicDemoQuery(query) {
+  const supportedTerms = new Set([
+    "CRM", "AI", "ARR", "ATR", "BASE", "BEAR", "BULL", "CFO", "CIO", "CRPO", "DMA", "FY", "GAAP", "RPO", "RSI", "SEC", "SPY", "USD",
+  ]);
+  const symbols = query.toUpperCase().match(/\b[A-Z]{2,6}\b/g) || [];
+  const unsupported = symbols.find((symbol) => !supportedTerms.has(symbol));
+  if (unsupported || !symbols.includes("CRM")) {
+    return unsupported
+      ? `当前公开原型仅开放 CRM 合成样例，暂不支持 ${unsupported}。`
+      : "当前公开原型仅开放 CRM 合成样例，请在问题中保留 CRM。";
+  }
+  return "";
+}
+
+async function runLandingDemo() {
+  const query = $("#landing-query").value.trim();
+  const error = query ? validatePublicDemoQuery(query) : "请输入 CRM 研究问题。";
+  $("#landing-query-error").textContent = error;
+  $("#landing-query").setAttribute("aria-invalid", String(Boolean(error)));
+  if (error) {
+    $("#landing-query").focus();
+    return;
+  }
+  $("#instruction").value = query;
+  $("#ticker").value = "CRM";
+  state.targetView = "pack";
+  showWorkspace("new");
+  await createResearchTask();
+}
+
+async function createResearchTask() {
   const status = $("#new-status");
-  status.textContent = "执行研究链路中…";
+  const scopeError = validatePublicDemoQuery($("#instruction").value.trim());
+  if (scopeError) {
+    status.textContent = scopeError;
+    $("#instruction").focus();
+    return;
+  }
+  status.textContent = "正在核对 CRM 样例材料…";
   const horizon = $("#horizon").value.split("–").map(Number);
   const body = {
     instruction: $("#instruction").value,
@@ -81,15 +170,24 @@ $("#btn-create").addEventListener("click", async () => {
   try {
     const t = await api("/v1/tasks", { method: "POST", body: JSON.stringify(body) });
     state.taskId = t.task_id;
-    status.textContent = `task_id=${t.task_id} · 状态=${t.status}`;
-    if (t.followup_question) status.textContent += ` · 追问：${t.followup_question}`;
-    if (t.blocked_reason) status.textContent += ` · 拦截：${t.blocked_reason.slice(0, 80)}…`;
+    status.textContent = "正在检查证据冲突并生成决策包…";
     await Promise.all([loadTimeline(), loadEvidence(), loadPack()]);
-    goto(state.targetView || "timeline");
+    if (t.followup_question) {
+      status.textContent = `需要补充研究条件：${t.followup_question}`;
+      return;
+    }
+    if (t.blocked_reason) {
+      status.textContent = `研究已停止：${t.blocked_reason.slice(0, 120)}`;
+      return;
+    }
+    status.textContent = "研究完成，正在打开决策包。";
+    goto(state.targetView || "pack");
   } catch (e) {
     status.textContent = `失败：${e.message}`;
   }
-});
+}
+
+$("#btn-create").addEventListener("click", createResearchTask);
 
 $("#btn-reset").addEventListener("click", async () => {
   await api("/v1/demo/reset");
@@ -110,9 +208,9 @@ async function loadTimeline() {
         <span class="tl-marker" aria-hidden="true"></span>
         <div class="tl-body">
           <div class="tl-head">
-            <span class="tl-agent">${e.agent}</span>
+            <span class="tl-agent">${stageZh(e.agent)}</span>
             <b>${esc(e.title)}</b>
-            <span class="tl-kind">${e.kind} · ${e.duration_ms}ms</span>
+            <span class="tl-kind">处理用时 ${e.duration_ms}ms</span>
           </div>
           ${e.detail ? `<div class="tl-detail">${esc(e.detail)}</div>` : ""}
         </div>
@@ -120,6 +218,29 @@ async function loadTimeline() {
     )
     .join("");
 }
+
+const stageZh = (agent) => ({
+  Planner: "研究计划",
+  "FilingAgent": "披露材料",
+  "MarketAgent": "行情核对",
+  "NewsAgent": "新闻核对",
+  "CreatorAgent": "授权观点",
+  Verifier: "证据检查",
+  Composer: "决策包生成",
+  "PolicyGuard": "风险校验",
+}[agent] || "研究处理");
+
+const humanizeResearchText = (value) => String(value ?? "")
+  .replaceAll("MomentumWeekly Skill", "MomentumWeekly 授权观点")
+  .replaceAll("Policy Guard", "确定性风险规则")
+  .replaceAll("Creator Skill", "已授权观点来源")
+  .replaceAll("CreatorSkill", "已授权观点来源")
+  .replaceAll("in_zone=True, breakout=False", "位于关注区间，尚未确认突破")
+  .replaceAll("fail closed", "停止并等待复核");
+
+const directionZh = (value) => ({ long: "偏多", short: "偏空", flat: "中性" }[value] || value);
+const driftZh = (value) => ({ ok: "正常", watch: "观察", stale: "过期" }[value] || value);
+const severityZh = (value) => ({ high: "高", medium: "中", low: "低" }[value] || value);
 
 /* ---------------- 03 evidence ---------------- */
 document.querySelectorAll("#stance-filter button").forEach((b) =>
@@ -177,7 +298,7 @@ function renderClaims() {
   if (!ev) return;
   const all = ev.claims || [];
   const shown = all.filter((c) => (state.stance === "all" ? true : c.stance === state.stance));
-  $("#ev-count").textContent = `${shown.length}/${all.length} 条 ResearchClaim`;
+  $("#ev-count").textContent = `${shown.length}/${all.length} 条可核查判断`;
   $("#claims").innerHTML = shown
     .map((c) => {
       const pct = Math.round(c.confidence * 100);
@@ -219,8 +340,8 @@ async function loadPack() {
     state.pack = p;
     empty.style.display = "none";
     body.style.display = "block";
-    $("#pack-meta").textContent = `${p.instrument} · as_of ${fmt(p.as_of)} · task ${p.task_id}`;
-    $("#pack-thesis").textContent = p.abstain ? `Abstain：${p.abstain_reason}` : p.thesis;
+    $("#pack-meta").textContent = `${p.instrument} · 资料截止 ${fmt(p.as_of)} · 等待人工复核`;
+    $("#pack-thesis").textContent = p.abstain ? `暂停形成结论：${p.abstain_reason}` : p.thesis;
     $("#pack-counter").textContent = p.counter_thesis;
     $("#pack-thesis-ids").innerHTML = p.thesis_claim_ids.map((id) => `<span class="chip">${id}</span>`).join("");
     $("#pack-counter-ids").innerHTML = p.counter_claim_ids.map((id) => `<span class="chip">${id}</span>`).join("");
@@ -234,12 +355,12 @@ async function loadPack() {
     $("#sc-bull-label").textContent = "BULL"; $("#sc-bull").innerHTML = cell(sc.bull);
     $("#sc-base-label").textContent = "BASE"; $("#sc-base").innerHTML = cell(sc.base);
     $("#sc-bear-label").textContent = "BEAR"; $("#sc-bear").innerHTML = cell(sc.bear);
-    $("#pack-risks").innerHTML = p.risks.map((r) => `<li>[${r.severity}] ${esc(r.description)} — ${esc(r.mitigation)}</li>`).join("");
-    $("#pack-noact").innerHTML = p.no_action_conditions.map((n) => `<li>${esc(n)}</li>`).join("");
+    $("#pack-risks").innerHTML = p.risks.map((r) => `<li>[${severityZh(r.severity)}] ${esc(humanizeResearchText(r.description))} — ${esc(humanizeResearchText(r.mitigation))}</li>`).join("");
+    $("#pack-noact").innerHTML = p.no_action_conditions.map((n) => `<li>${esc(humanizeResearchText(n))}</li>`).join("");
     $("#pack-signals").innerHTML = p.style_signals.length
-      ? `<h4>Style Skill 信号 · 独立低权重</h4>` +
+      ? `<h4>已授权观点信号 · 独立低权重</h4>` +
         p.style_signals
-          .map((s) => `<div class="order-item"><span class="mono small">${esc(s.source_id)} v${esc(s.skill_version)}</span> → <b>${s.direction}</b> <span class="mono small">强度 ${s.strength} · 上限 ${s.max_weight_pct}% · drift=${s.drift_status}</span><br/><span class="muted small">${esc(s.rationale)}</span></div>`)
+          .map((s) => `<div class="order-item"><span class="mono small">${esc(({ "creator-alpha-notes": "AlphaNotes", "creator-momentum-weekly": "MomentumWeekly" }[s.source_id] || s.source_id))} · 版本 ${esc(s.skill_version)}</span> → <b>${directionZh(s.direction)}</b> <span class="mono small">强度 ${s.strength} · 权重上限 ${s.max_weight_pct}% · 漂移状态 ${driftZh(s.drift_status)}</span><br/><span class="muted small">${esc(humanizeResearchText(s.rationale))}</span></div>`)
           .join("")
       : "";
     $("#pack-disclaimer").textContent = p.disclaimer;
@@ -259,7 +380,7 @@ async function decide(decision) {
     });
     state.approvalId = a.approval_id;
     $("#od-approval").value = a.approval_id;
-    st.textContent = `审批完成：${decision}（${a.approval_id}）`;
+    st.textContent = decision === "approved" ? "人工复核已通过，可以进入模拟评估。" : decision === "revision" ? "已退回补充研究材料。" : "人工复核未通过。";
     if (state.pack && decision === "approved") prefillOrder();
   } catch (e) {
     st.textContent = `失败：${e.message}`;
@@ -320,7 +441,7 @@ $("#btn-order").addEventListener("click", async () => {
   const st = $("#od-status");
   if (!state.taskId) return void (st.textContent = "先创建任务");
   if (!state.approvalId) return void (st.textContent = "先在决策包获得批准（Reviewer 角色）");
-  st.textContent = "Policy Guard 检查中…";
+  st.textContent = "正在执行确定性风险检查…";
   try {
     const r = await api("/v1/paper-orders", {
       method: "POST",
@@ -365,8 +486,8 @@ function renderGuard(r) {
     )
     .join("");
   box.innerHTML = g.allowed
-    ? `<div class="guard-ok"><b>Policy Guard 放行${r.order ? " · MockBroker 已受理" : ""}</b>${(g.messages || []).map((m) => `<br/>${esc(m)}`).join("")}<ul>${checks}</ul></div>`
-    : `<div class="guard-no"><b>Policy Guard 拒绝</b> · 原因码：${(g.reason_codes || []).map(esc).join("；")}<ul>${checks}</ul></div>`;
+    ? `<div class="guard-ok"><b>风险检查通过${r.order ? " · 模拟订单已受理" : ""}</b>${(g.messages || []).map((m) => `<br/>${esc(m)}`).join("")}<ul>${checks}</ul></div>`
+    : `<div class="guard-no"><b>风险检查未通过</b> · 原因码：${(g.reason_codes || []).map(esc).join("；")}<ul>${checks}</ul></div>`;
   loadOrders();
 }
 
@@ -399,6 +520,9 @@ loadPortfolio();
   const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
   const view = hash.get("view");
   const shouldOpenWorkspace = params.get("autotask") === "1" || Boolean(view) || location.hash === "#workspace";
+  if (params.get("demo") === "controls") {
+    document.querySelectorAll(".demo-branch[hidden]").forEach((control) => control.removeAttribute("hidden"));
+  }
   if (shouldOpenWorkspace) showWorkspace(view || "new", false);
   else showHome();
   if (params.get("autotask") === "1" && !state.taskId) {
