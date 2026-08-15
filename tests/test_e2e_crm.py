@@ -99,6 +99,16 @@ class TestHappyPath:
 
 
 class TestFailureBranches:
+    def test_non_crm_ticker_is_rejected_at_the_api_boundary(self, client):
+        r = client.post("/v1/tasks", headers=RESEARCHER, json={
+            "instruction": "分析 TSLA 未来 2–4 周风险收益",
+            "ticker": "TSLA",
+            "max_position_pct": 8,
+        })
+
+        assert r.status_code == 422
+        assert "仅开放 CRM 合成样例" in r.json()["detail"]
+
     def test_stale_data_fail_closed(self, client):
         t = make_task(client, demo_inject_stale_market=True)
         assert t["status"] == "blocked_stale_data"

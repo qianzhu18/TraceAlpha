@@ -4,174 +4,332 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>TraceAlpha · Evidence-first financial research</title>
+<link rel="icon" href="data:,"/>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
 <section id="landing" class="landing" aria-label="TraceAlpha 产品介绍">
   <header class="landing-nav">
-    <a class="landing-brand" href="#top" data-home>TraceAlpha <span>金融研究代理</span></a>
+    <a class="landing-brand" href="#top" data-home>TraceAlpha <span>可核查金融研究</span></a>
     <nav class="landing-links" aria-label="产品导航">
-      <a href="#method">方法</a>
-      <a href="#proof">结果</a>
-      <a href="#boundaries">边界</a>
+      <a href="#product">产品</a>
+      <a href="#decision-pack">示例决策包</a>
+      <a href="#boundaries">安全与边界</a>
+      <a href="#team">团队</a>
     </nav>
-    <button class="landing-nav-cta" data-open-workspace>打开工作台 <span aria-hidden="true">↗</span></button>
+    <button class="landing-nav-cta" data-run-demo>运行 CRM 示例 <span aria-hidden="true">→</span></button>
   </header>
 
   <main class="landing-main">
     <section class="landing-hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">TRACEALPHA / EVIDENCE-FIRST RESEARCH</p>
-        <h1>把金融信息，<br/><em>变成可复核的</em><br/><em>决定。</em></h1>
-        <p class="hero-lede">TraceAlpha 为小型投研团队整理财报、行情、新闻与授权观点，留下每条证据的时间边界与反方依据，再把行动交给人和规则。</p>
-        <div class="hero-actions">
-          <button class="landing-primary" data-open-workspace>进入研究工作台 <span aria-hidden="true">→</span></button>
-          <a class="landing-secondary" href="#method">了解这条链路 <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow">EVIDENCE-FIRST FINANCIAL RESEARCH</p>
+        <h1>信息越多，<br/>越难知道<br/><em>哪条结论还可信。</em></h1>
+        <p class="hero-lede">TraceAlpha 将财报、行情、新闻与授权观点，转化为一份带原文证据、可用时点、反方观点和失效条件的研究决策包。</p>
+
+        <div class="research-composer" aria-label="CRM 研究问题输入">
+          <div class="composer-heading"><span>你想研究什么？</span><b>公开样例</b></div>
+          <label class="sr-only" for="landing-query">CRM 研究问题</label>
+          <textarea id="landing-query" rows="4">分析 CRM 未来 2–4 周的风险收益，仓位不超过 8%；给出支持与反对证据，并说明什么情况下不应行动。</textarea>
+          <p class="query-error" id="landing-query-error" aria-live="polite"></p>
+          <div class="composer-constraints" aria-label="研究边界">
+            <span><b>CRM</b> 标的</span>
+            <span><b>2–4 周</b> 周期</span>
+            <span><b>8%</b> 仓位上限</span>
+          </div>
+          <div class="composer-actions">
+            <button class="landing-primary" data-run-demo>生成 CRM 研究决策包 <span aria-hidden="true">→</span></button>
+            <a class="landing-secondary" href="#decision-pack">先看示例结果</a>
+          </div>
         </div>
-        <p class="hero-note"><span class="status-mark"></span> Paper-only · 合成样例 · 不构成投资建议</p>
+        <p class="hero-note"><span class="status-mark"></span> 无需登录 · CRM 合成样例 · Paper-only · 不构成投资建议</p>
       </div>
-      <div class="hero-proof" aria-label="TraceAlpha 证据账本界面">
-        <div class="proof-topline"><span>EVIDENCE LEDGER</span><span>CRM / 2–4 WEEKS</span></div>
-        <img src="/assets/view-evidence.png" alt="TraceAlpha 证据账本中展示证据、冲突与验证状态"/>
-        <div class="proof-footer"><span>13 claims · 1 conflict · reviewer required</span><b>打开后可核查</b><span class="proof-dot"></span></div>
+
+      <div class="hero-result" aria-label="CRM 示例研究结果">
+        <div class="result-topline">
+          <span class="result-symbol">CRM</span>
+          <span>研究周期 2–4 周</span>
+          <span class="review-status">待人工复核</span>
+        </div>
+        <div class="result-asof"><span>示例决策包</span><time>资料截止 2026-08-15 09:30</time></div>
+        <div class="result-thesis">
+          <span class="result-label">当前判断</span>
+          <h2>基本面改善与价格趋势形成支持，但续约节奏和口径冲突限制了仓位上限。</h2>
+          <p>结论不是答案终点。点击引用，核查它来自哪里、当时是否可见，以及什么证据正在反对它。</p>
+        </div>
+        <div class="result-claims" aria-label="可核查结论">
+          <button class="claim-ref active" data-proof-claim="filing"><span>[C-FIL-3]</span> cRPO 增长约 10%</button>
+          <button class="claim-ref" data-proof-claim="market"><span>[C-MKT-1]</span> 4 周趋势 +6.2%</button>
+          <button class="claim-ref oppose" data-proof-claim="news"><span>[C-NEWS-2]</span> 续约推迟报道</button>
+        </div>
+        <div class="evidence-peek" id="hero-evidence" aria-live="polite">
+          <div><span>来源</span><b>Salesforce FY2026 Q2 10-Q · 合成样例</b></div>
+          <div><span>发布 / 可获</span><b>资料截止日前 21 天 / 同日可获</b></div>
+          <blockquote>“Remaining performance obligation (RPO) was $30,200 million, up 11% year-over-year.”</blockquote>
+        </div>
+        <div class="result-footer">
+          <div><b>9</b><span>支持依据</span></div>
+          <div><b>3</b><span>反方依据</span></div>
+          <div><b>1</b><span>中性依据</span></div>
+          <div><b>1</b><span>跨源冲突</span></div>
+          <a href="#decision-pack">查看完整结构 <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
 
-    <section class="landing-band landing-band-intro" id="method">
-      <div class="section-label">01 / METHOD</div>
-      <div class="band-content">
-        <h2>不是聊天框。<br/>是一条有停机条件的研究链路。</h2>
-        <p>系统先把原始材料写入 Evidence Ledger，再抽取结构化 Claim。验证器检查来源、数字、新鲜度与冲突；只有通过验证的对象，才会进入决策包。</p>
+    <section class="product-section" id="product">
+      <div class="section-heading">
+        <span class="section-label">01 / 产品如何工作</span>
+        <h2>从一个研究问题，<br/>到一份可以交接的判断。</h2>
+        <p>用户只需要提出问题和约束。TraceAlpha 负责整理多源材料、保留相互矛盾的证据，并把最终判断交回人工复核。</p>
+      </div>
+      <div class="landing-process" aria-label="研究流程四步">
+        <div class="process-step"><span>01</span><h3>提出问题</h3><p>输入标的、研究周期和风险约束。</p><b>问题有明确边界</b></div>
+        <div class="process-connector" aria-hidden="true">→</div>
+        <div class="process-step"><span>02</span><h3>核对材料</h3><p>整理财报、行情、新闻和已授权观点。</p><b>先留原文，再做判断</b></div>
+        <div class="process-connector" aria-hidden="true">→</div>
+        <div class="process-step"><span>03</span><h3>形成判断</h3><p>同时给出支持、反对、三种情景与失效条件。</p><b>不隐藏不确定性</b></div>
+        <div class="process-connector" aria-hidden="true">→</div>
+        <div class="process-step process-step-last"><span>04</span><h3>人工复核</h3><p>研究负责人确认后，才能进入 Paper 模拟评估。</p><b>最后决定权属于人</b></div>
       </div>
     </section>
 
-    <section class="landing-process" aria-label="研究链路四步">
-      <div class="process-step"><span>01</span><h3>Gather</h3><p>财报、市场、新闻与授权观点进入统一证据账本。</p><b>原始材料先留存</b></div>
-      <div class="process-connector" aria-hidden="true">→</div>
-      <div class="process-step"><span>02</span><h3>Verify</h3><p>按点时、引用、数字、冲突和注入风险逐条核查。</p><b>不确定性可见</b></div>
-      <div class="process-connector" aria-hidden="true">→</div>
-      <div class="process-step"><span>03</span><h3>Decide</h3><p>生成正反论据、三种情景、风险卡与不行动条件。</p><b>结论绑定 Claim</b></div>
-      <div class="process-connector" aria-hidden="true">→</div>
-      <div class="process-step process-step-last"><span>04</span><h3>Guard</h3><p>Reviewer 审批与七项确定性风控检查先于模拟执行。</p><b>人和规则保留最后一票</b></div>
+    <section class="difference-section" id="proof">
+      <div class="section-heading compact">
+        <span class="section-label">02 / 为什么不同</span>
+        <h2>不是更像人，<br/>而是更经得起追问。</h2>
+      </div>
+      <div class="difference-list">
+        <div><span>原文在哪？</span><h3>证据可点击</h3><p>每条研究判断都能回到具体来源与引用片段。</p></div>
+        <div><span>当时看得到吗？</span><h3>时间有边界</h3><p>区分发布时间、实际可用时间和研究资料截止时间。</p></div>
+        <div><span>反方是什么？</span><h3>冲突不消失</h3><p>支持与反对证据并列展示，不替研究员擅自消解。</p></div>
+        <div><span>谁做了决定？</span><h3>过程可复核</h3><p>研究结论、人工审批、风险检查和模拟记录全程留痕。</p></div>
+      </div>
     </section>
 
-    <section class="landing-band landing-band-proof" id="proof">
-      <div class="section-label">02 / OUTPUT</div>
-      <div class="band-content">
-        <h2>每一个“为什么”，<br/>都能回到原文。</h2>
-        <p>研究结果不是一段不可复核的摘要，而是一份带来源、时间、置信度、反方证据和快照哈希的 Decision Pack。</p>
+    <section class="decision-section" id="decision-pack">
+      <div class="section-heading">
+        <span class="section-label">03 / 交付物展示</span>
+        <h2>你得到的不是一段回答，<br/>而是一份研究决策包。</h2>
+        <p>研究结论、反方依据、情景路径、风险卡、不行动条件与证据回链，集中在同一个可交接的工作面中。</p>
       </div>
-      <div class="proof-metrics" aria-label="示例结果指标">
-        <div><b>13</b><span>Research Claims</span></div>
-        <div><b>1</b><span>跨源冲突保留</span></div>
-        <div><b>7</b><span>风控检查项</span></div>
-        <div><b>100%</b><span>可追溯覆盖</span></div>
+      <div class="decision-preview">
+        <div class="decision-tabs" role="tablist" aria-label="决策包内容">
+          <button class="active" type="button" role="tab" aria-selected="true" data-pack-preview="conclusion">研究结论</button>
+          <button type="button" role="tab" aria-selected="false" data-pack-preview="evidence">证据</button>
+          <button type="button" role="tab" aria-selected="false" data-pack-preview="scenarios">情景与风险</button>
+          <button type="button" role="tab" aria-selected="false" data-pack-preview="no-action">不行动条件</button>
+          <button type="button" role="tab" aria-selected="false" data-pack-preview="audit">审计记录</button>
+        </div>
+        <div class="decision-grid">
+          <section class="decision-panel active" data-pack-panel="conclusion">
+            <div class="decision-main">
+              <div class="decision-meta"><span>CRM · 2–4 周</span><span>资料截止 2026-08-15 09:30</span><b>等待人工复核</b></div>
+              <h3>基本面改善与趋势偏强形成支持，但冲突证据要求控制仓位。</h3>
+              <p>管理层指引与订单指标提供上行依据；续约推迟报道以及不同来源对 cRPO 的口径差异，要求在后续披露前保持有限风险暴露。</p>
+              <div class="scenario-strip">
+                <div class="bull"><span>BULL</span><b>需求加速</b><p>订单延续，突破确认。</p></div>
+                <div><span>BASE</span><b>区间验证</b><p>指标改善，冲突未消。</p></div>
+                <div class="bear"><span>BEAR</span><b>续约走弱</b><p>支撑失守，停止行动。</p></div>
+              </div>
+            </div>
+            <aside class="decision-aside">
+              <span class="result-label">不行动条件</span>
+              <ul>
+                <li>关键行情或披露超过研究时效边界</li>
+                <li>价格跌破预设支撑且成交确认</li>
+                <li>续约推迟得到公司披露验证</li>
+              </ul>
+              <button class="text-command" data-run-demo>打开完整交互式决策包 <span aria-hidden="true">→</span></button>
+            </aside>
+          </section>
+
+          <section class="decision-panel" data-pack-panel="evidence" hidden>
+            <div class="preview-detail">
+              <div class="decision-meta"><span>3 / 13 条样例证据</span><span>支持、反对与冲突并列</span><b>均可回到来源</b></div>
+              <div class="preview-evidence-row"><span class="support">[C-FIL-3] 支持</span><div><b>cRPO 增长约 10%</b><p>Salesforce FY2026 Q2 10-Q · 资料截止日前 21 天 · 合成样例</p></div></div>
+              <div class="preview-evidence-row"><span class="support">[C-MKT-1] 支持</span><div><b>4 周趋势 +6.2%，RSI14 58.3</b><p>CRM 合成行情快照 · 资料截止前 2 小时</p></div></div>
+              <div class="preview-evidence-row"><span class="oppose">[C-NEWS-2] 反对</span><div><b>大型企业续约可能推迟</b><p>授权新闻样例 · 与公司披露口径存在冲突 · 需要人工判断</p></div></div>
+            </div>
+          </section>
+
+          <section class="decision-panel" data-pack-panel="scenarios" hidden>
+            <div class="preview-detail">
+              <div class="decision-meta"><span>情景不是预测</span><span>每条路径都有失效条件</span><b>主观校准，非承诺</b></div>
+              <div class="scenario-strip expanded">
+                <div class="bull"><span>BULL · 25–35%</span><b>需求加速</b><p>订单延续且突破确认；突破失败即失效。</p></div>
+                <div><span>BASE · 45–55%</span><b>区间验证</b><p>指标改善但冲突未消；负面权威披露即失效。</p></div>
+                <div class="bear"><span>BEAR · 15–25%</span><b>续约走弱</b><p>支撑失守且波动扩大；权威披露修正即失效。</p></div>
+              </div>
+              <p class="preview-callout"><b>主要风险：</b>续约节奏、软件行业仓位上限、下一次财报窗口与外部观点漂移。</p>
+            </div>
+          </section>
+
+          <section class="decision-panel" data-pack-panel="no-action" hidden>
+            <div class="preview-detail">
+              <div class="decision-meta"><span>风险卡 / 不行动</span><span>任一条件触发即暂停</span><b>交给人工复核</b></div>
+              <h3 class="preview-title">什么时候不应行动？</h3>
+              <ol class="no-action-list">
+                <li><span>01</span><div><b>资料失效</b><p>行情快照或关键披露超过本次研究的时效边界。</p></div></li>
+                <li><span>02</span><div><b>结构破坏</b><p>价格跌破 258.0 且成交量确认，当前支持逻辑失效。</p></div></li>
+                <li><span>03</span><div><b>冲突升级</b><p>续约推迟被权威披露证实，且未得到新的反证。</p></div></li>
+                <li><span>04</span><div><b>权限不足</b><p>没有风险审核人的明确批准，不进入 Paper 模拟。</p></div></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="decision-panel" data-pack-panel="audit" hidden>
+            <div class="preview-detail">
+              <div class="decision-meta"><span>研究快照 TA-CRM-0815</span><span>全过程留痕</span><b>可导出 JSON</b></div>
+              <div class="audit-preview">
+                <div><span>09:30:02</span><b>研究边界已确认</b><p>CRM · 2–4 周 · 仓位上限 8%</p></div>
+                <div><span>09:30:04</span><b>13 条判断完成证据核对</b><p>6 支持 · 4 反对 · 3 中性</p></div>
+                <div><span>09:30:05</span><b>发现 1 处跨源冲突</b><p>降低置信度，保留双方原文</p></div>
+                <div><span>09:30:07</span><b>决策包等待人工复核</b><p>尚未进入 Paper 模拟评估</p></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <figure class="product-screenshot">
+          <img src="/assets/product-decision-pack.png" alt="TraceAlpha 工作台中的完整研究决策包、情景与风险卡"/>
+          <figcaption><span>真实工作台界面</span><span>结论、情景、风险与人工复核处于同一上下文</span></figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="landing-boundaries" id="boundaries">
-      <div class="boundary-heading"><span class="section-label">03 / BOUNDARIES</span><h2>金融系统的价值，<br/>也在于知道何时停下。</h2></div>
+      <div class="boundary-heading"><span class="section-label">04 / 安全与边界</span><h2>能停止，才配进入金融流程。</h2><p>TraceAlpha 不把“生成了一段文字”当作完成。证据、时效与权限任一越界，系统都会停下来。</p></div>
       <div class="boundary-list">
-        <div><span class="boundary-mark good">+</span><p><b>数据过期</b><br/>停止生成结论，不生成可批准订单。</p></div>
-        <div><span class="boundary-mark warn">±</span><p><b>观点冲突</b><br/>并列证据，降低置信度，交给人工。</p></div>
-        <div><span class="boundary-mark bad">×</span><p><b>提示注入</b><br/>隔离为数据，不能改变策略或调用工具。</p></div>
-        <div><span class="boundary-mark guard">□</span><p><b>高风险动作</b><br/>必须经过 Reviewer 与 Policy Guard。</p></div>
+        <div><span class="boundary-mark good">01</span><p><b>资料过期：停止结论</b><br/>超过研究时点边界的数据不能生成可复核结果。</p></div>
+        <div><span class="boundary-mark warn">02</span><p><b>证据冲突：交给人工</b><br/>冲突并列展示并降低置信度，不由系统静默裁决。</p></div>
+        <div><span class="boundary-mark bad">03</span><p><b>外部指令：只作为资料</b><br/>可疑内容被隔离，不能改变系统行为或权限。</p></div>
+        <div><span class="boundary-mark guard">04</span><p><b>当前版本：Paper-only</b><br/>只运行 CRM 合成样例，不接真实账户，不触及真实资金。</p></div>
+      </div>
+    </section>
+
+    <section class="team-section" id="team">
+      <div class="audience-copy">
+        <span class="section-label">05 / 为谁而生</span>
+        <h2>为需要共同判断，<br/>也需要保留异议的人。</h2>
+        <p>面向 2–8 人的小型股票投研团队，让研究员、组合负责人和风险审核人在同一份证据与时间边界上协作。</p>
+        <div class="audience-roles"><span>研究员</span><span>组合负责人</span><span>风险审核人</span></div>
+      </div>
+      <div class="team-copy">
+        <span class="section-label">TEAM / 偷后场不队</span>
+        <div class="member"><span>01</span><div><h3>叶茂</h3><p>新加坡国立大学 · 学生</p></div></div>
+        <div class="member"><span>02</span><div><h3>张锦鸿</h3><p>长沙理工大学 · 学生</p></div></div>
+        <p class="team-note">共同创建 TraceAlpha，参加无界应用赛道 · 赛题三：AI+金融。</p>
       </div>
     </section>
 
     <section class="landing-cta">
-      <p class="eyebrow">READY WHEN YOU ARE</p>
-      <h2>从一个真实研究问题开始。</h2>
-      <p>输入标的、周期与风险约束，查看一条完整、可追溯的金融研究链路。</p>
-      <button class="landing-primary" data-open-workspace>打开 TraceAlpha 工作台 <span aria-hidden="true">→</span></button>
+      <p class="eyebrow">90-SECOND PRODUCT WALKTHROUGH</p>
+      <h2>用一个研究问题，<br/>查看完整决策链路。</h2>
+      <p>运行 CRM 合成样例，查看结论如何被证据、时间和人工规则共同约束。</p>
+      <div class="cta-actions">
+        <button class="landing-primary" data-run-demo>运行 CRM 示例研究 <span aria-hidden="true">→</span></button>
+        <a class="landing-secondary light" href="#decision-pack">查看已生成决策包</a>
+      </div>
+      <span class="cta-note">无需登录 · 合成样例 · 不触及真实资金</span>
     </section>
   </main>
 
-  <footer class="landing-footer"><span>TraceAlpha / 可追溯股票投研与决策支持 Agent</span><span>Demo · 合成样例 · GOAI 2026</span></footer>
+  <footer class="landing-footer"><span>TraceAlpha / 把多源金融信息变成可复核的研究决策包</span><span>无界应用 · 赛题三：AI+金融 · 2026</span></footer>
 </section>
 
 <div id="workspace" hidden>
 
 <header class="topbar">
   <button id="btn-home" class="wordmark" title="返回 TraceAlpha 产品首页">TraceAlpha</button>
-  <div class="masthead-title">可追溯投研与决策支持 · 研究工作台</div>
-  <div class="role-switch">
-    <select id="role" aria-label="当前角色">
-      <option value="researcher">Researcher · 不能批准</option>
-      <option value="reviewer">Reviewer / Risk · 可批准</option>
-      <option value="admin">Admin · 不能批准</option>
-    </select>
-    <button id="btn-reset" class="ghost" title="清空任务与订单，恢复初始模拟组合">重置演示</button>
-  </div>
+  <div class="masthead-title">研究工作台</div>
+  <details class="utility-menu">
+    <summary>工作台设置</summary>
+    <div class="utility-panel">
+      <label for="role">当前角色</label>
+      <select id="role" aria-label="当前角色">
+        <option value="researcher">研究员 · 不能批准</option>
+        <option value="reviewer">风险审核人 · 可批准</option>
+        <option value="admin">管理员 · 不能批准</option>
+      </select>
+      <button id="btn-reset" class="ghost" title="清空任务与订单，恢复初始模拟组合">重置公开样例</button>
+    </div>
+  </details>
   <div class="masthead-sub">
-    <span>GOAI 赛道二 · AI+金融</span>
-    <span>合成样例数据 · MockBroker · Paper-only</span>
+    <span>无界应用 · 赛题三：AI+金融</span>
+    <span>公开演示 · CRM 合成样例</span>
     <span>仅供研究与模拟 · 不构成投资建议</span>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
-  <button data-view="new" class="active"><span class="step">01</span>新任务</button>
-  <button data-view="timeline"><span class="step">02</span>时间线</button>
-  <button data-view="evidence"><span class="step">03</span>证据账本</button>
-  <button data-view="pack"><span class="step">04</span>决策包</button>
-  <button data-view="paper"><span class="step">05</span>模拟组合</button>
+  <button data-view="new" class="active"><span class="step">01</span>研究问题</button>
+  <button data-view="timeline"><span class="step">02</span>研究进度</button>
+  <button data-view="evidence"><span class="step">03</span>证据</button>
+  <button data-view="pack"><span class="step">04</span>研究决策包</button>
+  <button data-view="paper"><span class="step">05</span>模拟评估</button>
 </nav>
 
 <main>
   <!-- 01 New Research -->
   <section id="view-new" class="view active">
     <div class="card">
-      <h2>研究任务</h2>
-      <label class="lbl" for="instruction">自然语言任务</label>
-      <textarea id="instruction" rows="4">分析 CRM 未来 2–4 周的风险收益：结合最新 10-Q、管理层指引、价格形态、近 7 日新闻和两个已授权 Creator Skill；单标的模拟仓位上限 8%，给出支持与反对证据，并说明什么情况下不应采取行动。</textarea>
+      <h2>开始一项研究</h2>
+      <label class="lbl" for="instruction">研究问题</label>
+      <textarea id="instruction" rows="4">分析 CRM 未来 2–4 周的风险收益，仓位不超过 8%；给出支持与反对证据，并说明什么情况下不应行动。</textarea>
       <div class="grid3">
-        <div><label class="lbl" for="ticker">标的</label><input id="ticker" value="CRM"/></div>
-        <div><label class="lbl" for="horizon">持有周期（周）</label><input id="horizon" value="2–4" readonly/></div>
-        <div><label class="lbl" for="maxpos">单标的仓位上限 %</label><input id="maxpos" type="number" value="8" min="0" max="100"/></div>
-        <div><label class="lbl" for="maxind">行业上限 %</label><input id="maxind" type="number" value="25"/></div>
-        <div><label class="lbl" for="maxtot">总仓位上限 %</label><input id="maxtot" type="number" value="80"/></div>
-        <div>
-          <label class="lbl">已授权 Creator Skill</label>
-          <div class="checks">
-            <label><input type="checkbox" class="creator" value="creator-alpha-notes" checked/> AlphaNotes</label>
-            <label><input type="checkbox" class="creator" value="creator-momentum-weekly" checked/> MomentumWeekly</label>
+        <div><label class="lbl" for="ticker">公开样例标的</label><input id="ticker" value="CRM" readonly/></div>
+        <div><label class="lbl" for="horizon">研究周期（周）</label><input id="horizon" value="2–4" readonly/></div>
+        <div><label class="lbl" for="maxpos">模拟仓位上限 %</label><input id="maxpos" type="number" value="8" min="0" max="100"/></div>
+      </div>
+      <details class="research-boundaries">
+        <summary>更多研究边界与授权来源</summary>
+        <div class="grid3">
+          <div><label class="lbl" for="maxind">行业仓位上限 %</label><input id="maxind" type="number" value="25"/></div>
+          <div><label class="lbl" for="maxtot">组合总仓位上限 %</label><input id="maxtot" type="number" value="80"/></div>
+          <div>
+            <label class="lbl">已授权观点来源</label>
+            <div class="checks">
+              <label><input type="checkbox" class="creator" value="creator-alpha-notes" checked/> AlphaNotes</label>
+              <label><input type="checkbox" class="creator" value="creator-momentum-weekly" checked/> MomentumWeekly</label>
+            </div>
           </div>
         </div>
-      </div>
-      <details class="demo-branch">
-        <summary>必演失败分支 — 勾选后注入对应场景</summary>
+      </details>
+      <details class="demo-branch" hidden>
+        <summary>演示控制</summary>
         <div class="checks">
-          <label><input type="checkbox" id="fb-stale"/> 行情数据过期（fail closed）</label>
-          <label><input type="checkbox" id="fb-inject"/> 创作者内容提示注入（隔离）</label>
-          <label><input type="checkbox" id="fb-unknown"/> 下单时 Broker 断开（UNKNOWN 对账）</label>
-          <label><input type="checkbox" id="fb-oversize"/> 下单请求超限仓位（风险拒绝）</label>
+          <label><input type="checkbox" id="fb-stale"/> 行情资料过期</label>
+          <label><input type="checkbox" id="fb-inject"/> 外部内容指令注入</label>
+          <label><input type="checkbox" id="fb-unknown"/> 模拟网关断开</label>
+          <label><input type="checkbox" id="fb-oversize"/> 请求超过仓位上限</label>
         </div>
       </details>
       <div class="row">
-        <button id="btn-create" class="primary">创建研究任务</button>
-        <span id="new-status" class="muted small mono"></span>
+        <button id="btn-create" class="primary">生成研究决策包</button>
+        <span id="new-status" class="muted small" aria-live="polite"></span>
       </div>
     </div>
-    <div class="card">
-      <h2>这条链路会发生什么</h2>
-      <ol class="steps">
-        <li><b>Planner</b> 生成可见任务计划（财报 / 行情 / 新闻 / 创作者 / 验证 / 组装）</li>
-        <li>各研究 Agent 调用<b>受限只读工具</b>，原始材料先入证据库，再抽取结构化 Claim</li>
-        <li><b>Verifier</b> 检查时间、证据片段、数字、否定语义、跨源冲突、新鲜度与提示注入</li>
-        <li><b>Composer</b> 产出 Thesis、反方论据、三情景与风险卡——不使用保证性语言</li>
-        <li>人工确认后仅向 <b>MockBroker</b> 提交模拟订单（paper-only，全程审计）</li>
-      </ol>
-      <h4>当前角色的权限边界</h4>
-      <p class="muted small">Researcher 创建任务、查看证据、提交订单；Reviewer/Risk 独占批准与对账；Admin 管理数据源与版本，不能替代 Risk 审批。</p>
+    <div class="card expected-output">
+      <span class="section-label">CRM / 公开样例</span>
+      <h2>你将获得</h2>
+      <p class="expected-thesis">一份同时保留支持、反对与冲突证据的研究决策包，而不是一段无法追问的答案。</p>
+      <div class="expected-metrics"><div><b>13</b><span>可核查判断</span></div><div><b>1</b><span>冲突待复核</span></div><div><b>3</b><span>情景路径</span></div></div>
+      <div class="expected-list">
+        <span>研究结论与反方依据</span>
+        <span>Bull / Base / Bear 情景</span>
+        <span>风险卡与不行动条件</span>
+        <span>原文证据与可用时点</span>
+      </div>
+      <p class="muted small">当前公开原型仅开放 CRM 合成样例。</p>
     </div>
   </section>
 
   <!-- 02 Timeline -->
   <section id="view-timeline" class="view">
     <div class="card wide">
-      <h2>任务时间线 <span id="tl-task" class="small mono muted"></span></h2>
+      <h2>研究进度 <span id="tl-task" class="small mono muted"></span></h2>
+      <p class="muted">查看材料核对、证据检查和决策包生成的处理记录。技术标识仅用于审计。</p>
       <div id="timeline"></div>
     </div>
   </section>
@@ -179,7 +337,7 @@
   <!-- 03 Evidence -->
   <section id="view-evidence" class="view">
     <div class="card wide">
-      <h2>证据账本 <span id="ev-task" class="small mono muted"></span></h2>
+      <h2>证据与反方观点 <span id="ev-task" class="small mono muted"></span></h2>
       <div class="row wrap">
         <div class="seg" id="stance-filter">
           <button data-stance="all" class="active">全部</button>
@@ -193,7 +351,7 @@
       <div id="injections"></div>
       <div id="claims"></div>
       <details class="demo-branch mt">
-        <summary>原始文档 RawDocument · untrusted_content · 哈希去重</summary>
+        <summary>查看原始资料与审计标识</summary>
         <div id="docs" class="mt"></div>
       </details>
     </div>
@@ -201,18 +359,18 @@
 
   <!-- 04 Decision Pack -->
   <section id="view-pack" class="view">
-    <div id="pack-empty" class="card"><h2>决策包</h2><p class="muted">尚无任务，或任务未到达审核状态（先在 01 创建任务）。</p></div>
+    <div id="pack-empty" class="card"><h2>研究决策包</h2><p class="muted">先从“研究问题”生成 CRM 样例，结果会在这里等待人工复核。</p></div>
     <div id="pack-body" style="display:none">
       <div class="card wide">
-        <h2>决策包 <span id="pack-meta" class="small mono muted"></span></h2>
+        <h2>研究决策包 <span id="pack-meta" class="small mono muted"></span></h2>
         <div class="pack-cols">
-          <div class="pcell bull"><h3>Thesis · 支持</h3><p id="pack-thesis"></p><div id="pack-thesis-ids" class="ids"></div></div>
-          <div class="pcell bear"><h3>Counter-thesis · 反方</h3><p id="pack-counter"></p><div id="pack-counter-ids" class="ids"></div></div>
+          <div class="pcell bull"><h3>当前判断 · 支持</h3><p id="pack-thesis"></p><div id="pack-thesis-ids" class="ids"></div></div>
+          <div class="pcell bear"><h3>反方判断</h3><p id="pack-counter"></p><div id="pack-counter-ids" class="ids"></div></div>
         </div>
         <div class="kv">
-          <span>信念分</span><b id="pack-conf" class="mono"></b>
+          <span>结论置信度</span><b id="pack-conf" class="mono"></b>
           <span>建议模拟仓位</span><b id="pack-pos" class="mono"></b>
-          <span>快照哈希</span><b id="pack-hash" class="mono small"></b>
+          <span>资料快照</span><b id="pack-hash" class="mono small"></b>
         </div>
         <div class="pack-cols three">
           <div class="pcell bull"><h4 id="sc-bull-label"></h4><p id="sc-bull" class="small"></p></div>
@@ -226,8 +384,8 @@
         <div id="pack-signals"></div>
         <p class="disclaimer" id="pack-disclaimer"></p>
         <div class="row" id="approve-row">
-          <input id="reviewer-id" placeholder="reviewer_id（如 risk-lead）" value="risk-lead"/>
-          <button class="primary" id="btn-approve">批准（仅 Reviewer）</button>
+          <input id="reviewer-id" placeholder="审核人标识" value="risk-lead"/>
+          <button class="primary" id="btn-approve">批准进入模拟评估</button>
           <button id="btn-revision">退回补充</button>
           <button class="danger" id="btn-reject">拒绝</button>
           <span id="approve-status" class="muted small mono"></span>
@@ -239,7 +397,7 @@
   <!-- 05 Paper -->
   <section id="view-paper" class="view">
     <div class="card">
-      <h2>模拟组合 <span class="chip">Paper-only · MockBroker</span></h2>
+      <h2>模拟组合 <span class="chip">Paper-only</span></h2>
       <div class="kv" id="pf-meta"></div>
       <table class="tbl" id="pf-positions"><thead><tr><th>标的</th><th>行业</th><th style="text-align:right">权重</th></tr></thead><tbody></tbody></table>
       <h4>风险限额使用（治理阈值）</h4>
@@ -248,15 +406,15 @@
       <div id="pf-fills" class="muted small mono">暂无成交</div>
     </div>
     <div class="card">
-      <h2>提交模拟订单 · 人工确认门</h2>
+      <h2>提交模拟订单 · 需要人工批准</h2>
       <div class="grid3">
-        <div><label class="lbl" for="od-approval">approval_id</label><input id="od-approval" placeholder="批准后自动填入"/></div>
+        <div><label class="lbl" for="od-approval">批准记录</label><input id="od-approval" placeholder="批准后自动填入"/></div>
         <div><label class="lbl" for="od-qty">数量（股）</label><input id="od-qty" type="number" placeholder="如 3627"/></div>
         <div><label class="lbl" for="od-price">限价</label><input id="od-price" type="number" step="0.01" placeholder="如 275.40"/></div>
       </div>
       <div class="row">
-        <button class="primary" id="btn-order">Policy Guard → MockBroker</button>
-        <button id="btn-reconcile" class="ghost">对账 UNKNOWN 订单</button>
+        <button class="primary" id="btn-order">检查风险并提交模拟订单</button>
+        <button id="btn-reconcile" class="ghost">对账状态不明订单</button>
         <span id="od-status" class="muted small mono"></span>
       </div>
       <div id="guard-result"></div>
@@ -270,7 +428,7 @@
 
 <footer>
   <span>TraceAlpha — 把分散、时效不一的金融信息，转化为有证据、有时间边界、可人工复核的研究决策包。</span>
-  <span>Demo · 合成样例 · GOAI 2026</span>
+  <span>CRM 合成样例 · Paper-only · 2026</span>
 </footer>
 </div>
 <script src="app.js"></script>
