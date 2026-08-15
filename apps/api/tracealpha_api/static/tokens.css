@@ -1,0 +1,50 @@
+/* Hallmark · tokens · theme: custom "研究备忘录 / research memo"
+ * axes: light paper / roman-serif display / warm (oxblood) accent
+ * palette: OKLCH, single accent, tinted neutrals (anchor hue 85/60)
+ */
+:root {
+  /* paper & ink */
+  --color-paper:    oklch(96.5% 0.012 85);
+  --color-paper-2:  oklch(93.8% 0.014 85);
+  --color-paper-3:  oklch(91.5% 0.015 85);
+  --color-rule:     oklch(82%  0.012 85);
+  --color-rule-2:   oklch(72%  0.012 80);
+  --color-neutral:  oklch(58%  0.012 75);
+  --color-muted:    oklch(45%  0.012 70);
+  --color-ink:      oklch(23%  0.015 60);
+  --color-ink-2:    oklch(30%  0.014 60);
+
+  /* single accent — oxblood (红笔批注 / 审计痕迹) */
+  --color-accent:   oklch(47%  0.135 30);
+  --color-accent-soft: oklch(92% 0.030 35);
+  --color-focus:    oklch(55%  0.160 35);
+
+  /* semantic (paired with text labels + square marks, never colour-only) */
+  --color-good:     oklch(44%  0.095 150);
+  --color-good-soft: oklch(93% 0.025 150);
+  --color-bad:      oklch(46%  0.130 28);
+  --color-bad-soft: oklch(93% 0.028 30);
+  --color-warn:     oklch(48%  0.100 70);
+  --color-warn-soft: oklch(94% 0.035 80);
+
+  /* type */
+  --font-display: "Newsreader", "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --font-body:    "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* 4pt scale */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-14: 56px; --space-20: 80px;
+
+  /* rules & radius — square, hairline */
+  --rule-hairline: 1px solid var(--color-rule);
+  --rule-strong: 1px solid var(--color-rule-2);
+  --radius: 2px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 120ms;
+  --dur-med: 200ms;
+}

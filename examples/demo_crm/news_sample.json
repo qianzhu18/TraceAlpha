@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "note": "演示用合成新闻样例（非真实数据）。新闻时间窗为 as_of 前 7 日；更早条目按点时过滤排除。",
+    "window_days": 7
+  },
+  "documents": [
+    {
+      "doc_id": "news-agentforce-rollout",
+      "source_id": "news-rss-sample",
+      "source_tier": "news",
+      "url": "https://example-news.sample/tech/crm-agentforce-rollout (sample)",
+      "title": "Agentforce enterprise deployments expand; sell-side lifts target (sample)",
+      "days_ago": 3,
+      "content": "Salesforce said Agentforce is now deployed with more than 4,000 enterprise customers, and at least two sell-side analysts raised price targets after the quarter, citing durable current remaining performance obligation momentum and early Agentforce monetization. One note lifted the target to $320 from $290 while keeping an equivalent of a buy rating."
+    },
+    {
+      "doc_id": "news-cio-budget-pullback",
+      "source_id": "news-rss-sample",
+      "source_tier": "news",
+      "url": "https://example-news.sample/enterprise/cio-software-budget-pullback (sample)",
+      "title": "Enterprise software spending pullback: CIOs delay CRM renewals amid AI budget reallocation (sample)",
+      "days_ago": 2,
+      "content": "Several Fortune 500 chief information officers are delaying Salesforce renewals and trimming seat counts as they reallocate software budgets toward internal AI infrastructure, according to a paywalled industry report citing anonymous buyers at eight large enterprises. Two CIOs said they pushed renewal decisions into the next fiscal year, which the report reads as early pressure on forward bookings and current remaining performance obligation."
+    },
+    {
+      "doc_id": "news-old-outside-window",
+      "source_id": "news-rss-sample",
+      "source_tier": "news",
+      "url": "https://example-news.sample/old-item (sample)",
+      "title": "Older item outside the 7-day window (sample)",
+      "days_ago": 9,
+      "content": "This item is outside the 7-day news window and must be filtered out by the point-in-time time filter; it should never appear in evidence for the demo task."
+    }
+  ]
+}

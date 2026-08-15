@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "note": "演示用合成行情样例（非真实数据）。时间字段为相对研究任务 as_of 的偏移，连接器按点时原则物化为绝对时间戳。",
+    "ticker": "CRM",
+    "name": "Salesforce Inc (sample)",
+    "sector": "Software - Applications"
+  },
+  "fresh": {
+    "as_of_hours_ago": 2,
+    "last_price": 275.40,
+    "prev_close": 272.10,
+    "change_pct_1d": 1.21,
+    "trend_4w_pct": 6.2,
+    "rsi14": 58.3,
+    "atr14": 7.70,
+    "atr_pct": 2.80,
+    "avg_dollar_volume_musd": 4100,
+    "support": 258.0,
+    "resistance": 285.0,
+    "above_20dma": true,
+    "relative_strength_vs_spy_1m_pct": 3.1
+  },
+  "stale_variant": {
+    "as_of_hours_ago": 288,
+    "note": "演示失败分支：行情快照落后 12 天，触发 stale_data fail-closed。"
+  }
+}

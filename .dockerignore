@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+demo_output/
+.hallmark/
+.git/
+.env
+.DS_Store
+tests/
+docs/
+Makefile
+README.md

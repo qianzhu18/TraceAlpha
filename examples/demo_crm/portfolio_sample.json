@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "note": "IBKR Paper 模拟组合样例（合成数据）。风险阈值见方案 §13.2。",
+    "account": "TRACEALPHA-PAPER-001",
+    "nav_usd": 250000,
+    "peak_nav_usd": 255375,
+    "current_drawdown_pct": 2.10,
+    "cash_pct": 58.2
+  },
+  "positions": [
+    {"ticker": "CRM", "sector": "Software - Applications", "weight_pct": 2.5},
+    {"ticker": "MSFT", "sector": "Software - Applications", "weight_pct": 6.8},
+    {"ticker": "ORCL", "sector": "Software - Applications", "weight_pct": 5.5},
+    {"ticker": "ADBE", "sector": "Software - Applications", "weight_pct": 4.0},
+    {"ticker": "NVDA", "sector": "Semiconductors", "weight_pct": 7.4},
+    {"ticker": "AAPL", "sector": "Hardware", "weight_pct": 5.0},
+    {"ticker": "XOM", "sector": "Energy", "weight_pct": 3.0},
+    {"ticker": "JPM", "sector": "Banks", "weight_pct": 3.6},
+    {"ticker": "UNH", "sector": "Healthcare", "weight_pct": 4.0}
+  ]
+}

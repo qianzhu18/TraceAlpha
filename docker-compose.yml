@@ -1,0 +1,24 @@
+# TraceAlpha demo —— docker compose up -d 即可对外演示
+# 生产演进位（PostgreSQL/pgvector、Redis）按方案 §15 预留，demo 不需要。
+services:
+  tracealpha:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile
+    container_name: tracealpha-demo
+    ports:
+      - "8788:8788"
+    restart: unless-stopped
+    read_only: false          # demo 需要内存态即可；挂卷仅用于导出审计
+    environment:
+      - TRACEALPHA_PORT=8788
+    volumes:
+      - demo-output:/app/demo_output
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8788/healthz', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  demo-output:

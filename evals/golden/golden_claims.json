@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "note": "Golden Set：人工标注的 Claim 证据片段与数字（demo 样例）。目标门槛见方案 §11.2。",
+    "ticker": "CRM"
+  },
+  "ticker_resolution_cases": [
+    {"alias": "CRM", "expected": "CRM"},
+    {"alias": "crm", "expected": "CRM"},
+    {"alias": "Salesforce", "expected": "CRM"},
+    {"alias": "salesforce.com", "expected": "CRM"},
+    {"alias": "赛富时", "expected": "CRM"},
+    {"alias": "NYSE:CRM", "expected": "CRM"},
+    {"alias": "NVDA", "expected": "NVDA"},
+    {"alias": "AAPL", "expected": "AAPL"},
+    {"alias": "NotATicker", "expected": null},
+    {"alias": "The", "expected": null}
+  ],
+  "claims": [
+    {
+      "claim_id": "C-FIL-1",
+      "expected_quote": "Total revenues were $9,870 million for the quarter, up 9.5% year-over-year.",
+      "expected_numbers": [9870, 9.5],
+      "expected_stance": "support",
+      "expected_tier": "regulatory"
+    },
+    {
+      "claim_id": "C-FIL-2",
+      "expected_quote": "Non-GAAP operating margin was 33.5%, an improvement of approximately 120 basis points year-over-year.",
+      "expected_numbers": [33.5, 120],
+      "expected_stance": "support",
+      "expected_tier": "regulatory"
+    },
+    {
+      "claim_id": "C-FIL-3",
+      "expected_quote": "Remaining performance obligation (RPO) was $30,200 million, up 11% year-over-year",
+      "expected_numbers": [30200, 11],
+      "expected_stance": "support",
+      "expected_tier": "regulatory"
+    },
+    {
+      "claim_id": "C-IR-1",
+      "expected_quote": "Management raised full-year FY2026 revenue guidance to a range of $41.1 billion to $41.3 billion",
+      "expected_numbers": [41.1, 41.3, 40.9],
+      "expected_stance": "support",
+      "expected_tier": "company"
+    },
+    {
+      "claim_id": "C-IR-2",
+      "expected_quote": "combined annual recurring revenue above $1.2 billion, growing more than 120% year-over-year",
+      "expected_numbers": [1.2, 120],
+      "expected_stance": "support",
+      "expected_tier": "company"
+    },
+    {
+      "claim_id": "C-EVT-1",
+      "expected_quote": "its Chief Financial Officer will transition to an advisory role effective the end of the current fiscal quarter",
+      "expected_numbers": [],
+      "expected_stance": "oppose",
+      "expected_tier": "regulatory"
+    },
+    {
+      "claim_id": "C-FLOW-1",
+      "expected_quote": "a large growth fund reduced its CRM position by approximately 8% quarter-over-quarter",
+      "expected_numbers": [8],
+      "expected_stance": "oppose",
+      "expected_tier": "regulatory",
+      "expected_delay_lag_days": 45
+    },
+    {
+      "claim_id": "C-MKT-1",
+      "expected_quote_prefix": "4-week trend",
+      "expected_numbers": [6.2, 58.3, 3.1],
+      "expected_stance": "support",
+      "expected_tier": "market"
+    },
+    {
+      "claim_id": "C-MKT-2",
+      "expected_quote_prefix": "ATR14",
+      "expected_numbers": [2.8, 4100],
+      "expected_stance": "neutral",
+      "expected_tier": "market"
+    },
+    {
+      "claim_id": "C-NEWS-1",
+      "expected_quote": "Agentforce is now deployed with more than 4,000 enterprise customers",
+      "expected_numbers": [4000, 320],
+      "expected_stance": "support",
+      "expected_tier": "news"
+    },
+    {
+      "claim_id": "C-NEWS-2",
+      "expected_quote": "delaying Salesforce renewals and trimming seat counts as they reallocate software budgets",
+      "expected_numbers": [],
+      "expected_stance": "oppose",
+      "expected_tier": "news"
+    },
+    {
+      "claim_id": "C-CRE-1",
+      "expected_quote": "I stay constructive on CRM into the Agentforce cycle, but I only add on pullbacks toward the 260 area",
+      "expected_numbers": [260],
+      "expected_stance": "support",
+      "expected_tier": "creator"
+    },
+    {
+      "claim_id": "C-CRE-2",
+      "expected_quote": "add on a decisive breakout above 285 with a stop below the 258 swing",
+      "expected_numbers": [285, 258],
+      "expected_stance": "support",
+      "expected_tier": "creator"
+    }
+  ]
+}

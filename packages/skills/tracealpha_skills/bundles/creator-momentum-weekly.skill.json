@@ -1,0 +1,21 @@
+{
+  "skill_id": "style-momentum-weekly",
+  "source_id": "creator-momentum-weekly",
+  "skill_version": "2.0.1",
+  "style": {
+    "sectors": {"Software - Applications": 0.21, "Semiconductors": 0.30},
+    "median_holding_days": 10,
+    "momentum_bias": 0.8,
+    "valuation_bias": 0.0
+  },
+  "trigger_rules": {
+    "stance": "support",
+    "add_zone": [270.0, 285.0],
+    "breakout_above": 285.0,
+    "invalidation_below": 258.0
+  },
+  "max_weight_pct": 2.0,
+  "drift_status": "watch",
+  "drift_note": "近 8 周风格漂移监控触发 watch：动量信号衰减，权重保持低位",
+  "backtest_note": "点时回测样例：覆盖 48% 交易日，校准误差 0.13（demo 合成，非真实回测结果）"
+}

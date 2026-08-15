@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "note": "演示用合成 SEC/IR 文档样例（非真实数据，数字为构造）。days_ago 为相对任务 as_of 的偏移。"
+  },
+  "documents": [
+    {
+      "doc_id": "crm-10q-fy26q2",
+      "source_id": "sec-edgar",
+      "source_tier": "regulatory",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar/action=getcompany?action=getcompany&CIK=0001108524&type=10-Q (sample)",
+      "title": "Form 10-Q, fiscal Q2 FY2026 (sample)",
+      "days_ago": 21,
+      "content": "CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per share amounts). Total revenues were $9,870 million for the quarter, up 9.5% year-over-year. Subscription and support revenues were $9,283 million, representing 94% of total revenues. GAAP income from operations was $1,260 million. Non-GAAP operating margin was 33.5%, an improvement of approximately 120 basis points year-over-year. Cash flow from operations was $3,100 million for the quarter. Remaining performance obligation (RPO) was $30,200 million, up 11% year-over-year; current RPO, which is revenue expected to be recognized in the next 12 months, grew approximately 10%. GAAP diluted EPS was $1.98."
+    },
+    {
+      "doc_id": "crm-ir-guidance-fy26",
+      "source_id": "crm-ir",
+      "source_tier": "company",
+      "url": "https://investor.salesforce.com/press-releases (sample)",
+      "title": "FY2026 Q2 earnings press release - raised guidance (sample)",
+      "days_ago": 21,
+      "content": "Management raised full-year FY2026 revenue guidance to a range of $41.1 billion to $41.3 billion, from the prior range of $40.9 billion to $41.3 billion. The company reiterated its expectation of approximately 10% growth in current remaining performance obligation for the fiscal year. Agentforce and Data Cloud contributed combined annual recurring revenue above $1.2 billion, growing more than 120% year-over-year."
+    },
+    {
+      "doc_id": "crm-8k-cfo-transition",
+      "source_id": "sec-edgar",
+      "source_tier": "regulatory",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001108524&type=8-K (sample)",
+      "title": "Form 8-K - CFO transition announcement (sample)",
+      "days_ago": 10,
+      "content": "The company announced that its Chief Financial Officer will transition to an advisory role effective the end of the current fiscal quarter to pursue an external chief executive opportunity. The board appointed the current President and Chief Operating Officer as interim CFO while a search is conducted. No changes to previously issued financial guidance were announced in connection with the transition."
+    },
+    {
+      "doc_id": "fund-13f-crm-trim",
+      "source_id": "sec-edgar",
+      "source_tier": "regulatory",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001166559&type=13F (sample)",
+      "title": "Form 13F HR - institutional holdings snapshot (sample)",
+      "days_ago": 12,
+      "delay_lag_days": 45,
+      "content": "Institutional holdings snapshot for the prior fiscal quarter, filed with the required 45-day delay: a large growth fund reduced its CRM position by approximately 8% quarter-over-quarter, while aggregate institutional ownership was broadly unchanged. 13F data is a lagged quarterly disclosure and must not be described as real-time fund flow."
+    }
+  ]
+}
